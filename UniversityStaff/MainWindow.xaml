@@ -1,0 +1,546 @@
+<Window x:Class="UniversityStaff.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Сотрудники ВУЗа" Height="800" Width="1400"
+        WindowState="Maximized"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+
+    <TabControl x:Name="MainTabControl">
+
+        <TabItem Header="Сотрудники">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="10" Margin="0,0,0,10" Background="{DynamicResource MaterialDesignCardBackground}" CornerRadius="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Content="Фамилия:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtSurname" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="2" Content="Имя:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="3" x:Name="txtName" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="4" Content="Отчество:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="5" x:Name="txtPatronymic" VerticalAlignment="Center"/>
+                        <Label Grid.Row="1" Grid.Column="0" Content="Дата рожд.:" VerticalAlignment="Center"/>
+                        <DatePicker Grid.Row="1" Grid.Column="1" x:Name="dtpBirthDate" VerticalAlignment="Center"/>
+                        <Label Grid.Row="1" Grid.Column="2" Content="Специальность:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="1" Grid.Column="3" x:Name="txtSpecialty" VerticalAlignment="Center"/>
+                        <Label Grid.Row="1" Grid.Column="4" Content="Квалификация:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="1" Grid.Column="5" x:Name="txtQualification" VerticalAlignment="Center"/>
+                        <Label Grid.Row="2" Grid.Column="0" Content="Стаж (лет):" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtExperience" VerticalAlignment="Center"/>
+                        <WrapPanel Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="4" Orientation="Horizontal" VerticalAlignment="Center" Margin="15,5,0,0">
+                            <Label Content="Поиск ФИО:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="txtSearchFIO" Width="150" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Button Content="Найти" Click="BtnSearchEmployees_Click" Padding="12,4" Margin="0,0,8,0"/>
+                            <Button Content="Сброс" Click="BtnResetEmployees_Click" Style="{StaticResource DangerButton}" Padding="12,4" Margin="0,0,20,0"/>
+                            <Button Content="Добавить" Click="BtnAddEmployee_Click" Margin="0,0,8,0"/>
+                            <Button Content="Обновить" Click="BtnUpdateEmployee_Click" Margin="0,0,8,0"/>
+                            <Button Content="Удалить" Click="BtnDeleteEmployee_Click" Style="{StaticResource DangerButton}"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                <DataGrid Grid.Row="1" x:Name="dgvEmployees" SelectionChanged="DgvEmployees_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Path=[ID]}" Width="50"/>
+                        <DataGridTextColumn Header="Фамилия" Binding="{Binding Path=[Фамилия]}" Width="150"/>
+                        <DataGridTextColumn Header="Имя" Binding="{Binding Path=[Имя]}" Width="120"/>
+                        <DataGridTextColumn Header="Отчество" Binding="{Binding Path=[Отчество]}" Width="120"/>
+                        <DataGridTextColumn Header="Дата рождения" Binding="{Binding Path=[Дата рождения]}" Width="120"/>
+                        <DataGridTextColumn Header="Специальность" Binding="{Binding Path=[Специальность]}" Width="180"/>
+                        <DataGridTextColumn Header="Квалификация" Binding="{Binding Path=[Квалификация]}" Width="180"/>
+                        <DataGridTextColumn Header="Общий стаж" Binding="{Binding Path=[Общий стаж]}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Телефоны">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="10" Margin="0,0,0,10" Background="{DynamicResource MaterialDesignCardBackground}" CornerRadius="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Content="Сотрудник:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" x:Name="cmbPhoneEmployee" DisplayMemberPath="ФИО_Display" SelectedValuePath="ID" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="2" Content="Тип:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="3" x:Name="cmbPhoneType" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                            <ComboBoxItem Content="Сотовый"/>
+                            <ComboBoxItem Content="Домашний"/>
+                            <ComboBoxItem Content="Рабочий"/>
+                        </ComboBox>
+                        <Label Grid.Row="0" Grid.Column="4" Content="Номер:" VerticalAlignment="Center"/>
+                        <Grid Grid.Row="0" Grid.Column="5" VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Content="+7" Background="#E0E0E0" Padding="8" VerticalAlignment="Center" Margin="5,5,0,5"/>
+                            <TextBox Grid.Column="1" x:Name="txtPhoneNumber" MaxLength="10" PreviewTextInput="Phone_PreviewTextInput" DataObject.Pasting="Phone_Pasting" Margin="0,5,5,5"/>
+                        </Grid>
+                        <WrapPanel Grid.Row="1" Grid.ColumnSpan="6" Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBox x:Name="txtSearchPhone" Width="150" materialDesign:HintAssist.Hint="Поиск..." VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Button Content="Найти" Click="BtnSearchPhones_Click" Padding="12,4" Margin="0,0,8,0"/>
+                            <Button Content="Сброс" Click="BtnResetPhones_Click" Style="{StaticResource DangerButton}" Padding="12,4" Margin="0,0,20,0"/>
+                            <Button Content="Добавить" Click="BtnAddPhone_Click" Margin="0,0,8,0"/>
+                            <Button Content="Удалить" Click="BtnDeletePhone_Click" Style="{StaticResource DangerButton}"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                <DataGrid Grid.Row="1" x:Name="dgvPhones">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Path=[ID]}" Width="50"/>
+                        <DataGridTextColumn Header="Сотрудник" Binding="{Binding Path=[Сотрудник]}" Width="200"/>
+                        <DataGridTextColumn Header="Тип" Binding="{Binding Path=[Тип]}" Width="120"/>
+                        <DataGridTextColumn Header="Номер" Binding="{Binding Path=[Номер]}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Подразделения">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="10" Margin="0,0,0,10" Background="{DynamicResource MaterialDesignCardBackground}" CornerRadius="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Content="Название:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtDepartmentName" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="2" Content="Тип:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="3" x:Name="cmbDepartmentType" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                            <ComboBoxItem Content="Факультет"/>
+                            <ComboBoxItem Content="Кафедра"/>
+                            <ComboBoxItem Content="Институт"/>
+                            <ComboBoxItem Content="Отдел"/>
+                        </ComboBox>
+                        <Label Grid.Row="0" Grid.Column="4" Content="Телефон:" VerticalAlignment="Center"/>
+                        <Grid Grid.Row="0" Grid.Column="5" VerticalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Content="+7" Background="#E0E0E0" Padding="8" VerticalAlignment="Center" Margin="5,5,0,5"/>
+                            <TextBox Grid.Column="1" x:Name="txtDepartmentPhone" MaxLength="10" PreviewTextInput="Phone_PreviewTextInput" DataObject.Pasting="Phone_Pasting" Margin="0,5,5,5"/>
+                        </Grid>
+                        <WrapPanel Grid.Row="1" Grid.ColumnSpan="6" Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBox x:Name="txtSearchDept" Width="150" materialDesign:HintAssist.Hint="Поиск..." VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Button Content="Найти" Click="BtnSearchDepts_Click" Padding="12,4" Margin="0,0,8,0"/>
+                            <Button Content="Сброс" Click="BtnResetDepts_Click" Style="{StaticResource DangerButton}" Padding="12,4" Margin="0,0,20,0"/>
+                            <Button Content="Добавить" Click="BtnAddDepartment_Click" Margin="0,0,8,0"/>
+                            <Button Content="Удалить" Click="BtnDeleteDepartment_Click" Style="{StaticResource DangerButton}"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                <DataGrid Grid.Row="1" x:Name="dgvDepartments">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Path=[ID]}" Width="50"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Path=[Название]}" Width="280"/>
+                        <DataGridTextColumn Header="Тип" Binding="{Binding Path=[Тип]}" Width="150"/>
+                        <DataGridTextColumn Header="Телефон" Binding="{Binding Path=[Телефон]}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Трудоустройство">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="10" Margin="0,0,0,10" Background="{DynamicResource MaterialDesignCardBackground}" CornerRadius="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Content="Сотрудник:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" x:Name="cmbEmploymentEmployee" DisplayMemberPath="ФИО_Display" SelectedValuePath="ID" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="2" Content="Подразделение:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="3" x:Name="cmbEmploymentDepartment" DisplayMemberPath="Название" SelectedValuePath="ID" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="4" Content="Должность:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="5" x:Name="cmbPosition" IsEditable="True" SelectedIndex="-1" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                            <ComboBoxItem Content="Ассистент"/>
+                            <ComboBoxItem Content="Старший преподаватель"/>
+                            <ComboBoxItem Content="Доцент"/>
+                            <ComboBoxItem Content="Профессор"/>
+                            <ComboBoxItem Content="Заведующий кафедрой"/>
+                        </ComboBox>
+                        <Label Grid.Row="0" Grid.Column="6" Content="Ставка (до 1.5):" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="7" x:Name="txtRate" Text="1.0" VerticalAlignment="Center"/>
+                        <WrapPanel Grid.Row="1" Grid.ColumnSpan="8" Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBox x:Name="txtSearchEmployment" Width="150" materialDesign:HintAssist.Hint="Поиск..." VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Button Content="Найти" Click="BtnSearchEmployments_Click" Padding="12,4" Margin="0,0,8,0"/>
+                            <Button Content="Сброс" Click="BtnResetEmployments_Click" Style="{StaticResource DangerButton}" Padding="12,4" Margin="0,0,20,0"/>
+                            <Button Content="Добавить" Click="BtnAddEmployment_Click" Margin="0,0,8,0"/>
+                            <Button Content="Удалить" Click="BtnDeleteEmployment_Click" Style="{StaticResource DangerButton}"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                <DataGrid Grid.Row="1" x:Name="dgvEmployments">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Path=[ID]}" Width="50"/>
+                        <DataGridTextColumn Header="Сотрудник" Binding="{Binding Path=[Сотрудник]}" Width="200"/>
+                        <DataGridTextColumn Header="Подразделение" Binding="{Binding Path=[Подразделение]}" Width="220"/>
+                        <DataGridTextColumn Header="Должность" Binding="{Binding Path=[Должность]}" Width="200"/>
+                        <DataGridTextColumn Header="Ставка" Binding="{Binding Path=[Ставка]}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Квалификация">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="10" Margin="0,0,0,10" Background="{DynamicResource MaterialDesignCardBackground}" CornerRadius="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Content="Сотрудник:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" x:Name="cmbQualificationEmployee" DisplayMemberPath="ФИО_Display" SelectedValuePath="ID" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="2" Content="Степень:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="3" x:Name="txtDegree" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="4" Content="Звание:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="5" x:Name="cmbTitle" IsEditable="True" SelectedIndex="0" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                            <ComboBoxItem Content=""/>
+                            <ComboBoxItem Content="Доцент"/>
+                            <ComboBoxItem Content="Профессор"/>
+                            <ComboBoxItem Content="Член-корреспондент"/>
+                            <ComboBoxItem Content="Академик"/>
+                        </ComboBox>
+                        <Label Grid.Row="0" Grid.Column="6" Content="Документ:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="7" x:Name="txtDocument" VerticalAlignment="Center"/>
+                        <WrapPanel Grid.Row="1" Grid.ColumnSpan="8" Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBox x:Name="txtSearchQualification" Width="150" materialDesign:HintAssist.Hint="Поиск..." VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Button Content="Найти" Click="BtnSearchQualifications_Click" Padding="12,4" Margin="0,0,8,0"/>
+                            <Button Content="Сброс" Click="BtnResetQualifications_Click" Style="{StaticResource DangerButton}" Padding="12,4" Margin="0,0,20,0"/>
+                            <Button Content="Добавить" Click="BtnAddQualification_Click" Margin="0,0,8,0"/>
+                            <Button Content="Удалить" Click="BtnDeleteQualification_Click" Style="{StaticResource DangerButton}"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                <DataGrid Grid.Row="1" x:Name="dgvQualifications">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Path=[ID]}" Width="50"/>
+                        <DataGridTextColumn Header="Сотрудник" Binding="{Binding Path=[Сотрудник]}" Width="200"/>
+                        <DataGridTextColumn Header="Степень" Binding="{Binding Path=[Степень]}" Width="200"/>
+                        <DataGridTextColumn Header="Звание" Binding="{Binding Path=[Звание]}" Width="180"/>
+                        <DataGridTextColumn Header="Документ" Binding="{Binding Path=[Документ]}" Width="180"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Дисциплины">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="10" Margin="0,0,0,10" Background="{DynamicResource MaterialDesignCardBackground}" CornerRadius="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Content="Название:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtDisciplineName" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="2" Content="Цикл:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="3" x:Name="cmbCycle" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                            <ComboBoxItem Content="Гуманитарный"/>
+                            <ComboBoxItem Content="Математический"/>
+                            <ComboBoxItem Content="Естественнонаучный"/>
+                            <ComboBoxItem Content="Профессиональный"/>
+                        </ComboBox>
+                        <WrapPanel Grid.Row="1" Grid.ColumnSpan="4" Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBox x:Name="txtSearchDiscipline" Width="150" materialDesign:HintAssist.Hint="Поиск..." VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Button Content="Найти" Click="BtnSearchDisciplines_Click" Padding="12,4" Margin="0,0,8,0"/>
+                            <Button Content="Сброс" Click="BtnResetDisciplines_Click" Style="{StaticResource DangerButton}" Padding="12,4" Margin="0,0,20,0"/>
+                            <Button Content="Добавить" Click="BtnAddDiscipline_Click" Margin="0,0,8,0"/>
+                            <Button Content="Удалить" Click="BtnDeleteDiscipline_Click" Style="{StaticResource DangerButton}"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                <DataGrid Grid.Row="1" x:Name="dgvDisciplines">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Path=[ID]}" Width="50"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Path=[Название]}" Width="350"/>
+                        <DataGridTextColumn Header="Цикл" Binding="{Binding Path=[Цикл]}" Width="200"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Профили">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="10" Margin="0,0,0,10" Background="{DynamicResource MaterialDesignCardBackground}" CornerRadius="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Content="Название:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtProfileName" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="2" Content="Код:" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="3" x:Name="txtProfileCode" VerticalAlignment="Center"/>
+                        <WrapPanel Grid.Row="1" Grid.ColumnSpan="4" Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBox x:Name="txtSearchProfile" Width="150" materialDesign:HintAssist.Hint="Поиск..." VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Button Content="Найти" Click="BtnSearchProfiles_Click" Padding="12,4" Margin="0,0,8,0"/>
+                            <Button Content="Сброс" Click="BtnResetProfiles_Click" Style="{StaticResource DangerButton}" Padding="12,4" Margin="0,0,20,0"/>
+                            <Button Content="Добавить" Click="BtnAddProfile_Click" Margin="0,0,8,0"/>
+                            <Button Content="Удалить" Click="BtnDeleteProfile_Click" Style="{StaticResource DangerButton}"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                <DataGrid Grid.Row="1" x:Name="dgvProfiles">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Path=[ID]}" Width="50"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Path=[Название]}" Width="350"/>
+                        <DataGridTextColumn Header="Код" Binding="{Binding Path=[Код]}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Учебные планы">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="10" Margin="0,0,0,10" Background="{DynamicResource MaterialDesignCardBackground}" CornerRadius="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Content="Дисциплина:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" x:Name="cmbCurriculumDiscipline" DisplayMemberPath="Название" SelectedValuePath="ID" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="2" Content="Профиль:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="3" x:Name="cmbCurriculumProfile" DisplayMemberPath="Название" SelectedValuePath="ID" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="4" Content="Часы (кратно 36):" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="5" x:Name="txtCurriculumHours" Text="144" Width="100" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        <WrapPanel Grid.Row="1" Grid.ColumnSpan="6" Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBox x:Name="txtSearchCurriculum" Width="150" materialDesign:HintAssist.Hint="Поиск..." VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Button Content="Найти" Click="BtnSearchCurriculums_Click" Padding="12,4" Margin="0,0,8,0"/>
+                            <Button Content="Сброс" Click="BtnResetCurriculums_Click" Style="{StaticResource DangerButton}" Padding="12,4" Margin="0,0,20,0"/>
+                            <Button Content="Добавить" Click="BtnAddCurriculum_Click" Margin="0,0,8,0"/>
+                            <Button Content="Удалить" Click="BtnDeleteCurriculum_Click" Style="{StaticResource DangerButton}"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                <DataGrid Grid.Row="1" x:Name="dgvCurriculums">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Path=[ID]}" Width="50"/>
+                        <DataGridTextColumn Header="Дисциплина" Binding="{Binding Path=[Дисциплина]}" Width="250"/>
+                        <DataGridTextColumn Header="Профиль" Binding="{Binding Path=[Профиль]}" Width="250"/>
+                        <DataGridTextColumn Header="Часы" Binding="{Binding Path=[Часы]}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Нагрузка">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="10" Margin="0,0,0,10" Background="{DynamicResource MaterialDesignCardBackground}" CornerRadius="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Label Grid.Row="0" Grid.Column="0" Content="Сотрудник:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" x:Name="cmbWorkloadEmployee" DisplayMemberPath="ФИО_Display" SelectedValuePath="ID" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="2" Content="Учебный план:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="3" x:Name="cmbWorkloadCurriculum" DisplayMemberPath="DisplayText" SelectedValuePath="ID" HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+                        <Label Grid.Row="0" Grid.Column="4" Content="Вид занятий:" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="5" x:Name="cmbLessonType" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                            <ComboBoxItem Content="Лекция"/>
+                            <ComboBoxItem Content="Практика"/>
+                            <ComboBoxItem Content="Лабораторная"/>
+                            <ComboBoxItem Content="Консультация"/>
+                        </ComboBox>
+                        <Label Grid.Row="0" Grid.Column="6" Content="Часы (кратно 36):" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="7" x:Name="txtHours" Text="36" VerticalAlignment="Center"/>
+                        <WrapPanel Grid.Row="1" Grid.ColumnSpan="8" Orientation="Horizontal" Margin="0,10,0,0">
+                            <TextBox x:Name="txtSearchWorkload" Width="150" materialDesign:HintAssist.Hint="Поиск..." VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Button Content="Найти" Click="BtnSearchWorkloads_Click" Padding="12,4" Margin="0,0,8,0"/>
+                            <Button Content="Сброс" Click="BtnResetWorkloads_Click" Style="{StaticResource DangerButton}" Padding="12,4" Margin="0,0,20,0"/>
+                            <Button Content="Добавить" Click="BtnAddWorkload_Click" Margin="0,0,8,0"/>
+                            <Button Content="Удалить" Click="BtnDeleteWorkload_Click" Style="{StaticResource DangerButton}"/>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+                <DataGrid Grid.Row="1" x:Name="dgvWorkloads">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Path=[ID]}" Width="50"/>
+                        <DataGridTextColumn Header="Преподаватель" Binding="{Binding Path=[Преподаватель]}" Width="200"/>
+                        <DataGridTextColumn Header="Дисциплина" Binding="{Binding Path=[Дисциплина]}" Width="220"/>
+                        <DataGridTextColumn Header="Программа" Binding="{Binding Path=[Программа]}" Width="220"/>
+                        <DataGridTextColumn Header="Вид занятий" Binding="{Binding Path=[Вид занятий]}" Width="140"/>
+                        <DataGridTextColumn Header="Часы" Binding="{Binding Path=[Часы]}" Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Отчеты">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0" Padding="10" Margin="0,0,0,10" Background="{DynamicResource MaterialDesignCardBackground}" CornerRadius="12">
+                    <WrapPanel>
+                        <Button Click="BtnPhoneDirectory_Click" Style="{StaticResource SuccessButton}" Margin="0,0,8,8">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="Phone" Width="18" Height="18" VerticalAlignment="Center"/>
+                                <TextBlock Text="Телефонный справочник" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="BtnDegreesReport_Click" Style="{StaticResource SuccessButton}" Margin="0,0,8,8">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="School" Width="18" Height="18" VerticalAlignment="Center"/>
+                                <TextBlock Text="Ученые степени" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="BtnWorkloadReport_Click" Style="{StaticResource SuccessButton}" Margin="0,0,8,8">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ChartBar" Width="18" Height="18" VerticalAlignment="Center"/>
+                                <TextBlock Text="Нагрузка по кафедрам" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Label Content="Макс. стаж:" VerticalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBox x:Name="txtMaxExperience" Width="80" Text="100" VerticalAlignment="Center" Margin="0,0,8,8"/>
+                        <Button Click="BtnExperienceReport_Click" Style="{StaticResource SuccessButton}" Margin="0,0,8,8">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="ClockOutline" Width="18" Height="18" VerticalAlignment="Center"/>
+                                <TextBlock Text="Сотрудники по стажу" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="BtnExportToExcel_Click" Background="#2E7D32" BorderBrush="#2E7D32" Foreground="White" Margin="0,0,8,8">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="FileExcel" Width="18" Height="18" VerticalAlignment="Center"/>
+                                <TextBlock Text="Экспорт в Excel" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Click="BtnExportToPdf_Click" Background="#D32F2F" BorderBrush="#D32F2F" Foreground="White" Margin="0,0,0,8">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon Kind="FilePdfBox" Width="18" Height="18" VerticalAlignment="Center"/>
+                                <TextBlock Text="Экспорт в PDF" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </Border>
+                <DataGrid Grid.Row="1" x:Name="dgvReports" IsReadOnly="True" CanUserAddRows="False" AutoGenerateColumns="True"/>
+            </Grid>
+        </TabItem>
+
+    </TabControl>
+</Window>
